@@ -1015,9 +1015,10 @@
       e.preventDefault();
       if (location.protocol === "file:") {
         formStatus.className = "form-feedback err";
-        formStatus.textContent = "En modo local (file://) el navegador bloquea el envío. Abrilo con un servidor HTTP o probalo en el dominio publicado.";
+        formStatus.textContent = "En modo local (file://) el navegador bloquea el envío. Probalo en el dominio publicado.";
         return;
       }
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Enviando...";
       formStatus.className = "form-feedback";
@@ -1026,25 +1027,23 @@
       const payload = Object.fromEntries(new FormData(contactForm).entries());
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/contacto@instalacionesamr.com.ar", {
+        const res = await fetch("https://formulario.mariorabinovich.workers.dev", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
-          formStatus.className = "form-feedback ok";
-          formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente. Te responderemos a la brevedad.";
-          contactForm.reset();
-        } else {
-          throw new Error("Respuesta no válida");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Respuesta no válida");
         }
+
+        formStatus.className = "form-feedback ok";
+        formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente. Te responderemos a la brevedad.";
+        contactForm.reset();
       } catch (err) {
         formStatus.className = "form-feedback err";
-        formStatus.textContent = "No se pudo enviar automáticamente en este momento. Por favor escribinos a contacto@instalacionesamr.com.ar.";
+        formStatus.textContent = "No se pudo enviar automáticamente. Escribinos a contacto@instalacionesamr.com.ar.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Enviar consulta";
