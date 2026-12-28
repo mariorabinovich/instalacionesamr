@@ -22,8 +22,10 @@
       --sans: "Inter", system-ui, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       background: var(--bg);
       color: var(--ink);
@@ -32,69 +34,565 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+
     a { color: inherit; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 30;
+      position: sticky;
+      top: 0;
+      z-index: 30;
       background: rgba(246, 247, 249, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
-    .brand { text-decoration: none; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
-    .brand-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--accent); }
-    .nav-links { display: flex; list-style: none; gap: 28px; font-size: 0.92rem; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
-    .nav-links a:hover { color: var(--ink); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 10px; border: 1px solid var(--ink);
-      background: var(--ink); color: #fff; font-size: 0.9rem; font-weight: 500;
-      text-decoration: none; cursor: pointer; transition: background 0.2s ease, transform 0.15s ease;
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
     }
+
+    .brand {
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
     .btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    section.block { padding: 76px 0; border-top: 1px solid var(--line); }
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
-    .eyebrow { font-family: var(--mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px; }
-    .section-head h2 { font-family: var(--display); font-size: clamp(1.85rem, 3.2vw, 2.6rem); letter-spacing: -0.025em; }
-    .section-head p { color: var(--muted); max-width: 54ch; }
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+
+    /* Hero + Carrusel automático con control manual */
+    .hero {
+      padding: 44px 0 64px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .carousel {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0f1419;
+      aspect-ratio: 16 / 8;
+      min-height: 360px;
+    }
+
+    .slides-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 20, 25, 0.08) 35%, rgba(15, 20, 25, 0.78) 100%);
+    }
+
+    .slide-meta {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 24px;
+      z-index: 2;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slide-meta strong {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      display: block;
+    }
+
+    .slide-meta span {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 20, 25, 0.62);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .icon-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .dot-group { display: flex; gap: 8px; }
+
+    .dot-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .dot-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Secciones */
+    section.block {
+      padding: 76px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    /* Disciplinas */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .disc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .disc-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .disc-card h3 { font-family: var(--display); font-size: 1.15rem; }
+    .disc-card p { font-size: 0.9rem; color: var(--muted); }
+    .disc-card ul { list-style: none; font-size: 0.86rem; display: grid; gap: 5px; padding-top: 8px; border-top: 1px solid var(--line); }
+
+    /* Proyectos realizados — Lista ordenada y filtrada */
+    .featured-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .feat-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feat-card .body { padding: 16px; }
+    .feat-card .meta { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .feat-card h3 { font-family: var(--display); font-size: 1.08rem; margin-bottom: 6px; }
+    .feat-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 500; cursor: pointer; }
-    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .search-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .count-label { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
-    .search-input { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-family: var(--sans); font-size: 0.9rem; min-width: 260px; color: var(--ink); }
-    .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
-    table.projects-table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    table.projects-table th { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #fafbfc; }
-    table.projects-table td { padding: 15px 18px; border-bottom: 1px solid var(--line); font-size: 0.92rem; vertical-align: top; }
-    table.projects-table tbody tr.proj-row { cursor: pointer; }
-    table.projects-table tbody tr.proj-row:hover { background: #f4f8fb; }
-    .proj-name { font-family: var(--display); font-weight: 600; display: flex; align-items: baseline; gap: 8px; }
-    .proj-toggle { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }
-    .proj-cat { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; display: inline-block; }
-    .proj-area { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; }
-    .proj-client { color: var(--muted); font-size: 0.88rem; }
-    tr.proj-detail { display: none; background: #f8fafc; }
-    tr.proj-detail.open { display: table-row; }
-    tr.proj-detail td { padding: 14px 22px 16px 42px; font-size: 0.89rem; color: var(--muted); }
-    .disclaimer-note { margin-top: 16px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-    .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 36px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count-label {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      min-width: 260px;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table.projects-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    table.projects-table th {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fafbfc;
+    }
+
+    table.projects-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    table.projects-table tbody tr.proj-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    table.projects-table tbody tr.proj-row:hover {
+      background: #f4f8fb;
+    }
+
+    table.projects-table tbody tr.proj-row:last-of-type td {
+      border-bottom: 0;
+    }
+
+    .proj-name {
+      font-family: var(--display);
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .proj-toggle {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .proj-cat {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .proj-area {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .proj-client {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    tr.proj-detail {
+      display: none;
+      background: #f8fafc;
+    }
+
+    tr.proj-detail.open {
+      display: table-row;
+    }
+
+    tr.proj-detail td {
+      padding: 14px 22px 16px 42px;
+      font-size: 0.89rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+
+    tr.proj-detail strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 6px;
+    }
+
+    .disclaimer-note {
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Contacto */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 36px;
+    }
+
+    .contact-card h2 {
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p { color: var(--muted); margin-bottom: 16px; }
+
     form { display: grid; gap: 12px; }
-    input, select, textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-family: var(--sans); font-size: 0.93rem; color: var(--ink); }
-    .form-feedback { font-family: var(--mono); font-size: 0.8rem; min-height: 1.2em; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-family: var(--sans);
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .form-feedback {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      min-height: 1.2em;
+    }
+
     .form-feedback.ok { color: #0f6b48; }
     .form-feedback.err { color: #a32626; }
-    @media (max-width: 880px) { .nav-links { display: none; } .contact-card { grid-template-columns: 1fr; } .search-input { width: 100%; } }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .hero-top, .contact-card { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top"><span class="brand-dot"></span><span>AMR INSTALACIONES</span></a>
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AMR INSTALACIONES</span>
+      </a>
       <ul class="nav-links">
+        <li><a href="#disciplinas">Disciplinas</a></li>
         <li><a href="#proyectos">Proyectos realizados</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
@@ -103,6 +601,138 @@
   </header>
 
   <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">Mario Rabinovich · Buenos Aires</div>
+            <h1>Ingeniería de instalaciones pensada desde el proyecto.</h1>
+          </div>
+          <div>
+            <p class="hero-sub">
+              Diseño, proyecto, cálculo, asesoramiento y documentación técnica en sanitarias, electricidad,
+              gas, protección activa contra incendios y acondicionamiento térmico.
+            </p>
+            <a class="btn" href="#proyectos">Ver proyectos realizados</a>
+          </div>
+        </div>
+
+        <div class="carousel" id="hero-carousel" tabindex="0" aria-label="Fotografías de instalaciones">
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="prev-slide" aria-label="Foto anterior">‹</button>
+            <button type="button" class="icon-btn" id="toggle-autoplay" aria-label="Pausar rotación automática">❚❚</button>
+            <button type="button" class="icon-btn" id="next-slide" aria-label="Foto siguiente">›</button>
+          </div>
+          <div class="slides-track" id="slides-track">
+            <div class="slide">
+              <img src="images/slider/slide1_bg.jpg" alt="Sala de bombas y presurización" />
+              <div class="slide-meta">
+                <div>
+                  <strong>Bombeo y presurización</strong>
+                  <span>Sistemas hidráulicos y colectores de obra</span>
+                </div>
+                <span>01 / 03</span>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="images/slider/slide2_bg.jpg" alt="Colectores solares térmicos" />
+              <div class="slide-meta">
+                <div>
+                  <strong>Captación solar térmica</strong>
+                  <span>Aporte sustentable para agua caliente sanitaria</span>
+                </div>
+                <span>02 / 03</span>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="images/slider/slide3_bg.jpg" alt="Equipamiento sanitario" />
+              <div class="slide-meta">
+                <div>
+                  <strong>Equipamiento sanitario</strong>
+                  <span>Coordinación de artefactos y terminaciones</span>
+                </div>
+                <span>03 / 03</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dots">
+          <div class="dot-group" role="tablist" aria-label="Seleccionar fotografía">
+            <button type="button" class="dot-btn" role="tab" aria-selected="true" data-slide="0">Bombeo</button>
+            <button type="button" class="dot-btn" role="tab" aria-selected="false" data-slide="1">Solar</button>
+            <button type="button" class="dot-btn" role="tab" aria-selected="false" data-slide="2">Sanitario</button>
+          </div>
+          <span style="font-family: var(--mono); font-size: 0.76rem; color: var(--muted);" id="carousel-status">Avance automático activo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="disciplinas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Especialidades</div>
+            <h2>Cinco disciplinas</h2>
+          </div>
+          <p>Desarrollo técnico conforme a normativas vigentes, factibilidades y criterios de prestatarias.</p>
+        </div>
+
+        <div class="disciplines-grid">
+          <article class="disc-card">
+            <span class="disc-tag">SAN</span>
+            <h3>Sanitarias</h3>
+            <p>Agua, cloaca y pluvial para confort, seguridad e higiene.</p>
+            <ul>
+              <li>Agua fría y caliente</li>
+              <li>Evacuación cloacal y pluvial</li>
+              <li>Captación o ralentización</li>
+              <li>Aporte solar</li>
+            </ul>
+          </article>
+          <article class="disc-card">
+            <span class="disc-tag">ELE</span>
+            <h3>Electricidad</h3>
+            <p>BT, MBT y PaT-SPCR según AEA, ENRE y empresas prestatarias.</p>
+            <ul>
+              <li>Canalizaciones e iluminación</li>
+              <li>Generación y transferencia</li>
+              <li>Fotovoltaica y MBT</li>
+              <li>Puesta a tierra y rayos</li>
+            </ul>
+          </article>
+          <article class="disc-card">
+            <span class="disc-tag">GAS</span>
+            <h3>Gas</h3>
+            <p>Natural y licuado en cumplimiento de ENARGAS.</p>
+            <ul>
+              <li>Media y baja presión</li>
+              <li>Alimentación de grupos y motores</li>
+            </ul>
+          </article>
+          <article class="disc-card">
+            <span class="disc-tag">INC</span>
+            <h3>Incendios</h3>
+            <p>Protección activa bajo normas nacionales e internacionales.</p>
+            <ul>
+              <li>Hidrantes, sprinklers y matafuegos</li>
+              <li>Presurización y evacuación de humos</li>
+            </ul>
+          </article>
+          <article class="disc-card">
+            <span class="disc-tag">HVAC</span>
+            <h3>Acondicionamiento térmico</h3>
+            <p>Balance térmico y diseño de sistemas de climatización.</p>
+            <ul>
+              <li>Aire acondicionado y VRV</li>
+              <li>Radiadores</li>
+              <li>Piso radiante</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="proyectos">
       <div class="container">
         <div class="section-head">
@@ -110,7 +740,42 @@
             <div class="eyebrow">Trayectoria</div>
             <h2>Proyectos realizados</h2>
           </div>
-          <p>Listado completo por tipología. Hacé clic en cualquier obra para ver la encomienda.</p>
+          <p>Selección con registro fotográfico y listado completo por tipología. Hacé clic en cualquier obra de la lista para ver la encomienda.</p>
+        </div>
+
+        <div class="featured-strip">
+          <article class="feat-card">
+            <img src="images/works/1.jpg" alt="Edificio MDHYHGC" />
+            <div class="body">
+              <div class="meta">C.A.B.A. · 21.070 m²</div>
+              <h3>Edificio MDHYHGC</h3>
+              <p>Documentación licitatoria para proyecto eléctrico de baja y muy baja tensión.</p>
+            </div>
+          </article>
+          <article class="feat-card">
+            <img src="images/works/2.jpg" alt="Torres de Altea" />
+            <div class="body">
+              <div class="meta">Asunción, Paraguay · 15.500 m²</div>
+              <h3>Torres de Altea</h3>
+              <p>Proyecto y documentación ejecutiva eléctrica de baja y muy baja tensión.</p>
+            </div>
+          </article>
+          <article class="feat-card">
+            <img src="images/works/3.jpg" alt="Edificio Solier" />
+            <div class="body">
+              <div class="meta">C.A.B.A. · 1.110 m²</div>
+              <h3>Edificio Solier</h3>
+              <p>Proyecto ejecutivo de instalación sanitaria y eléctrica de baja y muy baja tensión.</p>
+            </div>
+          </article>
+          <article class="feat-card">
+            <img src="images/works/4.jpg" alt="Casa CE" />
+            <div class="body">
+              <div class="meta">Pinamar, PBA · 1.350 m²</div>
+              <h3>Casa CE</h3>
+              <p>Sanitarias, gas, BT/MBT y termomecánicas (piso radiante, bomba de calor y VRV).</p>
+            </div>
+          </article>
         </div>
 
         <div class="toolbar">
@@ -158,6 +823,11 @@
               Diseño, proyecto, cálculo, asesoramiento y documentación de instalaciones.
               Escribinos a <strong>contacto@instalacionesamr.com.ar</strong>, estamos para ayudarte.
             </p>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.88rem;">
+              <a href="https://www.instagram.com/instalacionesamr/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.facebook.com/instalacionesamr/" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://ar.linkedin.com/company/instalacionesamr/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
           </div>
 
           <form id="contact-form">
@@ -181,59 +851,107 @@
     </section>
   </main>
 
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>AMR Instalaciones · Buenos Aires, Argentina</span>
+      <span>contacto@instalacionesamr.com.ar</span>
+    </div>
+  </footer>
+
   <script>
+    const track = document.getElementById("slides-track");
+    const dots = [...document.querySelectorAll(".dot-btn")];
+    const statusEl = document.getElementById("carousel-status");
+    const toggleBtn = document.getElementById("toggle-autoplay");
+    const carousel = document.getElementById("hero-carousel");
+    const totalSlides = dots.length;
+    let currentSlide = 0;
+    let autoplay = true;
+    let timerId = null;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.setAttribute("aria-selected", String(i === currentSlide)));
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!autoplay) return;
+      timerId = setInterval(() => goToSlide(currentSlide + 1), 5500);
+    }
+
+    function stopTimer() {
+      if (timerId) clearInterval(timerId);
+    }
+
+    document.getElementById("prev-slide").addEventListener("click", () => { goToSlide(currentSlide - 1); startTimer(); });
+    document.getElementById("next-slide").addEventListener("click", () => { goToSlide(currentSlide + 1); startTimer(); });
+    dots.forEach(d => d.addEventListener("click", () => { goToSlide(Number(d.dataset.slide)); startTimer(); }));
+
+    toggleBtn.addEventListener("click", () => {
+      autoplay = !autoplay;
+      toggleBtn.textContent = autoplay ? "❚❚" : "▶";
+      statusEl.textContent = autoplay ? "Avance automático activo" : "Pausado manualmente";
+      startTimer();
+    });
+
+    carousel.addEventListener("mouseenter", stopTimer);
+    carousel.addEventListener("mouseleave", startTimer);
+    startTimer();
+
     const projects = [
-      { cat: "infra", label: "Infraestructura", name: "Complejo Penitenciario El Chalicán (Jujuy)", area: "13.000 m² (650 int.)", client: "GNBA", scope: "Realización de proyecto licitatorio para edificios del complejo penitenciario e infraestructuras. Instalaciones sanitarias, gas y servicio contra incendios. En sociedad con el Arq. José Luis del Río." },
-      { cat: "infra", label: "Infraestructura", name: "Paseo del Bajo", area: "60.000 m²", client: "CUBEN S.A.", scope: "Elaboración de documentación licitatoria para proyecto eléctrico. Iluminación de parques, monumentos y espacios públicos, y riego." },
-      { cat: "infra", label: "Infraestructura", name: "Reactor Carem 25. Complejo Nuclear Atucha", area: "2.400 m²", client: "Ingecons S.A.", scope: "Diseño, dimensionamiento y documentación de instalación pluvial para almacenes de suministro." },
-      { cat: "residencial", label: "Residencial", name: "Torres de Altea (Asunción, Paraguay)", area: "15.500 m²", client: "Orlando Bracco Arquitectos", scope: "Proyecto y documentación ejecutiva eléctrica de baja y muy baja tensión." },
-      { cat: "residencial", label: "Residencial", name: "Viviendas Punta Cuevas (Puerto Madryn)", area: "4.110 m²", client: "Metro Development", scope: "Proyecto ejecutivo de instalaciones eléctricas BT, MBT y PAT-SPCR." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Soler 5761 (C.A.B.A.)", area: "3.451 m²", client: "Ing. Layún", scope: "Proyecto ejecutivo BT, MBT y PAT-SPCR." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Vienor", area: "1.110 m²", client: "Boscus R.E.", scope: "Proyecto ejecutivo sanitario y eléctrico BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Av. Fernández de la Cruz 6195", area: "1.059 m²", client: "Grupo Sur S.A.", scope: "Documentación ejecutiva eléctrica y tramitaciones." },
-      { cat: "residencial", label: "Residencial", name: "Barrio Parque Donado-Holmberg", area: "8.100 m²", client: "Ingecons S.A.", scope: "Asesoría y ajuste de instalaciones sanitarias y contra incendio." },
-      { cat: "residencial", label: "Residencial", name: "Luz y Fuerza Av. Juan de Garay 3244/66", area: "18.177 m²", client: "Arq. Arguelles", scope: "Proyecto y documentación eléctrica MBT." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Camarones 1986", area: "897 m²", client: "Estudio BOB", scope: "Proyecto ejecutivo eléctrico BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Céspedes 2491", area: "1.059 m²", client: "Proyecto Concreto", scope: "Proyecto ejecutivo y tramitación eléctrica." },
-      { cat: "residencial", label: "Residencial", name: "Casa en Villa La Angostura", area: "S/D", client: "Gueron - de Urrutia", scope: "Proyecto ejecutivo BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Pedro Lozano 2925", area: "2.054 m²", client: "Proyecto Concreto", scope: "Proyecto eléctrico y factibilidad." },
-      { cat: "residencial", label: "Residencial", name: "Casa 496 (Garín, PBA)", area: "638 m²", client: "Arch Group.TM", scope: "Sanitarias, gas, termomecánicas, electricidad y colectores solares." },
-      { cat: "residencial", label: "Residencial", name: "Casa 1 (Garín, PBA)", area: "584 m²", client: "Arch Group.TM", scope: "Sanitarias, gas, termomecánicas, electricidad y colectores solares." },
-      { cat: "residencial", label: "Residencial", name: "Casa Albanueva (PBA)", area: "1.753 m²", client: "Estudio Etiqueta", scope: "Sanitarias y electricidad BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Casa Muelles (PBA)", area: "1.229 m²", client: "CLC Arquitectos", scope: "Sanitarias y electricidad BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Casa B° Costas (Escobar)", area: "1.012 m²", client: "Estudio Gambotto", scope: "Instalaciones eléctricas BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Casa San Sebastián (Pilar)", area: "1.458 m²", client: "Idero S.R.L.", scope: "Sanitarias, eléctricas y gas natural." },
-      { cat: "residencial", label: "Residencial", name: "Casa Puertos / B° Costas 275", area: "1.092 m²", client: "Idero S.R.L.", scope: "Sanitarias, eléctricas y gas natural." },
-      { cat: "residencial", label: "Residencial", name: "Casa en Cardales", area: "448 m²", client: "Idero S.R.L.", scope: "Sanitarias, eléctricas y gas natural." },
-      { cat: "residencial", label: "Residencial", name: "Casa Carpinchos 9 (Nordelta)", area: "915 m²", client: "Estudio Gambotto", scope: "Instalaciones eléctricas BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Casa Carpinchos 364 (Nordelta)", area: "1.046 m²", client: "Estudio Gambotto", scope: "Instalaciones eléctricas BT/MBT." },
-      { cat: "residencial", label: "Residencial", name: "Casa Barrio Golf - El Cantón", area: "280 m²", client: "Idero S.R.L.", scope: "Sanitarias, eléctricas y gas natural." },
-      { cat: "residencial", label: "Residencial", name: "Casa Puertos / B° Costas 346", area: "250 m²", client: "Idero S.R.L.", scope: "Sanitarias y eléctricas." },
-      { cat: "residencial", label: "Residencial", name: "Casa Ceibo - Paranacito", area: "115 m²", client: "Idero S.R.L.", scope: "Sanitarias y eléctricas." },
-      { cat: "residencial", label: "Residencial", name: "Casa Puertos / B° Muelles 278", area: "462 m²", client: "Idero S.R.L.", scope: "Sanitarias y eléctricas." },
-      { cat: "residencial", label: "Residencial", name: "Casa Barrio Septiembre 60", area: "420 m²", client: "Idero S.R.L.", scope: "Sanitarias, eléctricas y gas natural." },
-      { cat: "residencial", label: "Residencial", name: "Casa Barrio Marinas H", area: "428 m²", client: "Idero S.R.L.", scope: "Sanitarias, eléctricas y gas natural." },
-      { cat: "residencial", label: "Residencial", name: "Casa Puertos / B° Muelles 82", area: "124 m²", client: "Idero S.R.L.", scope: "Sanitarias y eléctricas." },
-      { cat: "salud", label: "Salud", name: "Fundación Centro de Diagnóstico Nuclear", area: "980 m²", client: "Kaplack S.R.L.", scope: "Instalaciones eléctricas BT." },
-      { cat: "salud", label: "Salud", name: "Ciclotrón (Migueletes)", area: "2.450 m²", client: "B.O.B.", scope: "PAT-SPCR y BT/MBT." },
-      { cat: "salud", label: "Salud", name: "Centro de Diagnóstico Humboldt", area: "380 m²", client: "Kaplack S.R.L.", scope: "Instalaciones eléctricas BT/MBT." },
-      { cat: "salud", label: "Salud", name: "Medicus - Comedor Paraguay 2349", area: "1.407 m²", client: "CEG S.A.", scope: "Instalaciones sanitarias." },
-      { cat: "salud", label: "Salud", name: "Laboratorio / Emsa S.A.", area: "3.500 m²", client: "MB Arquitectura", scope: "Sanitarias y contra incendios." },
-      { cat: "salud", label: "Salud", name: "Laboratorios Poen", area: "2.400 m²", client: "Melgar Arquitectos", scope: "Asesoría sanitaria, gas e incendios." },
-      { cat: "salud", label: "Salud", name: "ISSyS Chubut (Comodoro Rivadavia)", area: "40.060 m²", client: "GNBA", scope: "Proyecto licitatorio sanitario, gas e incendios." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Ministerio de Desarrollo Humano y Hábitat", area: "21.070 m²", client: "CUBEN S.A.", scope: "Documentación licitatoria eléctrica." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Galería Mangoré (Asunción)", area: "2.300 m²", client: "B.O.B.", scope: "Eléctricas BT/MBT y PAT-SPCR." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Showroom Alvear Tower", area: "S/D", client: "Kaplack S.R.L.", scope: "Tableros eléctricos BT." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Wendys Unicenter", area: "S/D", client: "Kaplack S.R.L.", scope: "Baja tensión." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Local Cebra (Abasto Shopping)", area: "166 m²", client: "Kaplack S.R.L.", scope: "Eléctricas BT/MBT." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Oficinas EXXONMobil", area: "2.374 m²", client: "Constructora Santiago", scope: "Bombeo cloacal compacto." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Local Apple Catalinas", area: "340 m²", client: "Estudio Bracco", scope: "Tableros BT." },
-      { cat: "admin", label: "Admin. / Comercial", name: "Oficinas Gral. Paz", area: "1.374 m²", client: "Proyecto Concreto", scope: "Sanitarias, eléctricas e incendios." },
-      { cat: "cultura", label: "Cultura / Educación", name: "Laboratorio de preservación fílmica", area: "5.328 m²", client: "CUBEN S.A.", scope: "Anteproyecto y pliegos eléctricos." },
-      { cat: "cultura", label: "Cultura / Educación", name: "Parque de la Estación", area: "8.366 m²", client: "CUBEN S.A.", scope: "Documentación licitatoria eléctrica." },
-      { cat: "cultura", label: "Cultura / Educación", name: "Universidad del Museo Social Argentino", area: "1.147 m²", client: "Kaplack S.R.L.", scope: "Instalación eléctrica BT para talleres." },
-      { cat: "cultura", label: "Cultura / Educación", name: "Plan de Escuelas (C.A.B.A.) — 9 sedes", area: "25.838 m²", client: "Cuben S.A.", scope: "Proyecto licitatorio eléctrico BT/MBT." },
-      { cat: "cultura", label: "Cultura / Educación", name: "Escuela Técnica N° 21 'Fragata Libertad'", area: "3.000 m²", client: "Ingecons S.A.", scope: "Asesoría y ajuste sanitario." }
+      { cat: "infra", label: "Infraestructura", name: "Complejo Penitenciario El Chalicán (Jujuy)", area: "13.000 m² (650 int.)", client: "GNBA", scope: "Realización de proyecto licitatorio para edificios del complejo penitenciario e infraestructuras. Instalaciones sanitarias (cloacal, pluvial, suministro de agua fría y caliente), gas y servicio contra incendios. En sociedad con el Arq. José Luis del Río." },
+      { cat: "infra", label: "Infraestructura", name: "Paseo del Bajo", area: "60.000 m²", client: "CUBEN S.A.", scope: "Elaboración de documentación licitatoria para proyecto eléctrico. Sistemas de iluminación de parques, monumentos y espacios públicos, y sistemas de riego." },
+      { cat: "infra", label: "Infraestructura", name: "Reactor Carem 25. Complejo Nuclear Atucha", area: "2.400 m²", client: "Ingecons S.A.", scope: "Diseño, dimensionamiento y documentación de instalación pluvial para almacenes de suministro. En sociedad con el Arq. José Luis del Río." },
+      { cat: "residencial", label: "Residencial", name: "Torres de Altea (Denis Roa y Santa Teresa, Asunción, Paraguay)", area: "15.500 m²", client: "Orlando Bracco Arquitectos", scope: "Proyecto y documentación ejecutiva correspondiente al proyecto eléctrico de baja y muy baja tensión." },
+      { cat: "residencial", label: "Residencial", name: "Viviendas Punta Cuevas (Puerto Madryn, Chubut)", area: "4.110 m²", client: "Metro Development", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja tensión, muy baja tensión y sistema PAT-SPCR." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Soler 5761 (C.A.B.A.)", area: "3.451 m²", client: "Ing. Layún", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja y muy baja tensión, sistema PAT-SPCR." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Vienor", area: "1.110 m²", client: "Boscus R.E.", scope: "Proyecto ejecutivo para instalación sanitaria e instalaciones eléctricas de baja y muy baja tensión." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Av. Fernández de la Cruz 6195 (C.A.B.A.)", area: "1.059 m²", client: "Grupo Sur S.A.", scope: "Documentación ejecutiva para proyecto eléctrico de baja y muy baja tensión. Documentación municipal, factibilidades, pedido de suministro y tramitación final de servicio eléctrico." },
+      { cat: "residencial", label: "Residencial", name: "Barrio Parque Donado-Holmberg. Soluciones Habitacionales 5", area: "8.100 m²", client: "Ingecons S.A.", scope: "Asesoría y ajuste de documentación para instalaciones sanitarias y contra incendio. En sociedad con el Arq. José Luis del Río." },
+      { cat: "residencial", label: "Residencial", name: "Luz y Fuerza. Complejo de Viviendas Av. Juan de Garay 3244/66", area: "18.177 m²", client: "Arq. Arguelles", scope: "Proyecto y documentación de instalación eléctrica de muy baja tensión. Esquemas unifilares y pliego de especificaciones técnicas." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Camarones 1986 (C.A.B.A.)", area: "897 m²", client: "Estudio BOB", scope: "Proyecto y documentación ejecutiva de instalaciones eléctricas de baja y muy baja tensión." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Céspedes 2491 (C.A.B.A.)", area: "1.059 m²", client: "Proyecto Concreto", scope: "Proyecto y documentación ejecutiva de baja y muy baja tensión. Documentación municipal, factibilidades, pedido de suministro, suministro de obra y tramitación final de servicio eléctrico." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Villa La Angostura (Neuquén)", area: "S/D", client: "Gueron - de Urrutia", scope: "Proyecto y documentación ejecutiva de baja y muy baja tensión." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Pedro Lozano 2925 (C.A.B.A.)", area: "2.054 m²", client: "Proyecto Concreto", scope: "Proyecto eléctrico de baja y muy baja tensión. Factibilidad y pedido de suministro." },
+      { cat: "residencial", label: "Residencial", name: "Casa 496 (Garín, PBA)", area: "638 m²", client: "Arch Group.TM", scope: "Proyecto ejecutivo de instalaciones sanitarias (cloacal, pluvial, agua presurizada, ACS por acumulación, piscina), gas, termomecánicas (piso radiante, aire acondicionado, ventilaciones mecánicas) y electricidad (BT y MBT). Sustentabilidad: factibilidad de colectores solares para ACS." },
+      { cat: "residencial", label: "Residencial", name: "Casa 1 (Garín, PBA)", area: "584 m²", client: "Arch Group.TM", scope: "Proyecto ejecutivo de instalaciones sanitarias (cloacal, pluvial, agua presurizada, ACS por acumulación, piscina), gas, termomecánicas (piso radiante, aire acondicionado, ventilaciones mecánicas) y electricidad (BT y MBT). Sustentabilidad: factibilidad de colectores solares para ACS." },
+      { cat: "residencial", label: "Residencial", name: "Casa Albanueva (PBA)", area: "1.753 m²", client: "Estudio Etiqueta", scope: "Proyecto ejecutivo de instalaciones sanitarias (cloacal, pluvial, agua presurizada, ACS mediante interacumulador) y electricidad (BT y MBT). En sociedad con el Arq. José Luis del Río." },
+      { cat: "residencial", label: "Residencial", name: "Casa Muelles (PBA)", area: "1.229 m²", client: "CLC Arquitectos", scope: "Proyecto ejecutivo de instalaciones sanitarias (cloacal, pluvial, agua presurizada, ACS mediante interacumulador) y electricidad (BT y MBT). En sociedad con el Arq. José Luis del Río." },
+      { cat: "residencial", label: "Residencial", name: "Casa B° Costas (Escobar, Pcia. de Buenos Aires)", area: "1.012 m²", client: "Estudio Gambotto", scope: "Proyecto ejecutivo de instalaciones eléctricas (baja y muy baja tensión)." },
+      { cat: "residencial", label: "Residencial", name: "Casa en barrio San Sebastián (Pilar, Pcia. de Buenos Aires)", area: "1.458 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (BT y MBT) y de gas natural. Provisión de agua presurizada mediante bombas de velocidad variable y sistema de recolección de aguas de lluvia para riego." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Puertos / B° Costas 275 (Escobar, Pcia. de Buenos Aires)", area: "1.092 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (baja y muy baja tensión) y de gas natural." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Cardales (Exaltación de la Cruz, Pcia. de Buenos Aires)", area: "448 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (baja y muy baja tensión) y de gas natural." },
+      { cat: "residencial", label: "Residencial", name: "Casa Carpinchos 9 (Nordelta, Tigre, Pcia. de Buenos Aires)", area: "915 m²", client: "Estudio Gambotto", scope: "Proyecto ejecutivo de instalaciones eléctricas (baja y muy baja tensión)." },
+      { cat: "residencial", label: "Residencial", name: "Casa Carpinchos 364 (Nordelta, Tigre, Pcia. de Buenos Aires)", area: "1.046 m²", client: "Estudio Gambotto", scope: "Proyecto ejecutivo de instalaciones eléctricas (baja y muy baja tensión)." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Barrio Golf - El Cantón (Escobar, Pcia. de Buenos Aires)", area: "280 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (baja y muy baja tensión) y de gas natural." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Puertos / B° Costas 346 (Escobar, Pcia. de Buenos Aires)", area: "250 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias y eléctricas (baja y muy baja tensión)." },
+      { cat: "residencial", label: "Residencial", name: "Casa Ceibo - Paranacito (Ibicuy, Entre Ríos)", area: "115 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias y eléctricas (baja y muy baja tensión)." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Puertos / B° Muelles 278 (Escobar, Pcia. de Buenos Aires)", area: "462 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias y eléctricas (baja y muy baja tensión)." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Barrio Septiembre 60 (Escobar, Pcia. de Buenos Aires)", area: "420 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (baja y muy baja tensión) y de gas natural." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Barrio Marinas H (Rincón de Milberg, Pcia. de Buenos Aires)", area: "428 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (baja y muy baja tensión) y de gas natural." },
+      { cat: "residencial", label: "Residencial", name: "Casa en Puertos / B° Muelles 82 (Escobar, Pcia. de Buenos Aires)", area: "124 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias y eléctricas (baja y muy baja tensión)." },
+      { cat: "salud", label: "Salud", name: "Ampliación de la Fundación Centro de Diagnóstico Nuclear (Av. Nazca 3449, C.A.B.A.)", area: "980 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo de las instalaciones eléctricas de baja tensión." },
+      { cat: "salud", label: "Salud", name: "Ciclotrón (P. Tecnológico Migueletes, Buenos Aires)", area: "2.450 m²", client: "B.O.B.", scope: "Proyecto ejecutivo para sistema PAT-SPCR e instalaciones de baja y muy baja tensión." },
+      { cat: "salud", label: "Salud", name: "Centro de Diagnóstico Humboldt (Humboldt 1990, C.A.B.A.)", area: "380 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja y muy baja tensión." },
+      { cat: "salud", label: "Salud", name: "Medicus - Comedor Paraguay 2349 (C.A.B.A.)", area: "1.407 m²", client: "CEG S.A.", scope: "Proyecto y documentación ejecutiva de las instalaciones sanitarias." },
+      { cat: "salud", label: "Salud", name: "Laboratorio / Emsa S.A. - Federación Bioquímica de la Prov. de Bs. As. (C.A.B.A.)", area: "3.500 m²", client: "MB Arquitectura", scope: "Proyecto ejecutivo de instalaciones sanitarias (cloacal, pluvial, suministro de agua fría y caliente, recuperación de agua) y contra incendios." },
+      { cat: "salud", label: "Salud", name: "Laboratorios Poen / Oficinas administrativas (C.A.B.A.)", area: "2.400 m²", client: "Melgar Arquitectos", scope: "Asesoría en materia de instalaciones sanitarias, gas y contra incendios." },
+      { cat: "salud", label: "Salud", name: "ISSyS - Instituto de Seguridad Social y Seguros del Chubut (Comodoro Rivadavia)", area: "40.060 m²", client: "GNBA", scope: "Proyecto licitatorio de las instalaciones sanitarias, gas y contra incendios para la remodelación y ampliación de la sede administrativa, servicios médicos y albergue de afiliados." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Ministerio de Desarrollo Humano y Hábitat (Av. Piedrabuena 3280)", area: "21.070 m²", client: "CUBEN S.A.", scope: "Realización de la documentación licitatoria para proyecto eléctrico de baja y muy baja tensión." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Galería Mangoré (Eusebio Lillo Robles y Gonzalo Bulnes, Asunción, Paraguay)", area: "2.300 m²", client: "B.O.B.", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja y muy baja tensión, sistema PAT-SPCR." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Showroom Alvear Tower (Azucena Villaflor 559, C.A.B.A.)", area: "S/D", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo de tableros eléctricos de baja tensión (unifilares y topográficos)." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Wendys Unicenter (Paraná 3745, Martínez, PBA)", area: "S/D", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo de baja tensión (tomacorrientes, iluminación y cargas fijas)." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Local Cebra (Abasto Shopping, C.A.B.A.)", area: "166 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja y muy baja tensión." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Oficinas EXXONMobil", area: "2.374 m²", client: "Constructora Santiago", scope: "Sistema de bombeo cloacal compacto con conmutación automática. Análisis técnico, documentación ejecutiva y detalle de empalmes. En sociedad con el Arq. José Luis del Río." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Local Apple Catalinas (C.A.B.A.)", area: "340 m²", client: "Estudio Bracco", scope: "Diseño y documentación de tableros de baja tensión." },
+      { cat: "admin", label: "Admin. / Comercial", name: "Oficinas Gral. Paz", area: "1.374 m²", client: "Proyecto Concreto", scope: "Proyecto ejecutivo de instalaciones sanitarias, eléctricas (baja y muy baja tensión) y contra incendio." },
+      { cat: "cultura", label: "Cultura / Educación", name: "Laboratorio de preservación fílmica (Don Pedro de Mendoza 3951, C.A.B.A.)", area: "5.328 m²", client: "CUBEN S.A.", scope: "Realización de anteproyecto, pliego de especificaciones técnicas y presupuestos correspondientes al proyecto eléctrico de baja y muy baja tensión." },
+      { cat: "cultura", label: "Cultura / Educación", name: "Parque de la Estación (Pres. Tte. Gral. Juan Domingo Perón 3326, C.A.B.A.)", area: "8.366 m²", client: "CUBEN S.A.", scope: "Realización de la documentación licitatoria para proyecto eléctrico de baja y muy baja tensión." },
+      { cat: "cultura", label: "Cultura / Educación", name: "Universidad del Museo Social Argentino (Sarmiento 1565, C.A.B.A.)", area: "1.147 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo de la instalación eléctrica de baja tensión para área de talleres." },
+      { cat: "cultura", label: "Cultura / Educación", name: "Plan de Escuelas (C.A.B.A.) — 9 establecimientos", area: "25.838 m²", client: "Cuben S.A.", scope: "Escuela N°4 D.E. 21 (Villa Olímpica), Escuela N°5 D.E. 21 (Barrio Papa Francisco), Escuela N°10 D.E. 6 (Manzana 66), Escuela N°6 D.E. 2 (Mario Bravo 228), Escuela N°1 D.E. 5 (Ferreyra 3749), Escuela Técnica N°26 (Alsina 2832), I.E.S. Juan B. Justo D.E. 17 (Álvarez Jonte 3867), Escuela de Recuperación N°8 D.E 17 (Cnel. Ramón Lista 5450), Escuela N°2 D.E. 19 (Varela y Cruz). Realización de proyecto licitatorio para instalaciones eléctricas de baja y muy baja tensión." },
+      { cat: "cultura", label: "Cultura / Educación", name: "Escuela Técnica N° 21 - D.E. N° 10 'Fragata Escuela Libertad'", area: "3.000 m²", client: "Ingecons S.A.", scope: "Ampliación y rehabilitación parcial. Asesoría y ajuste de documentación de las instalaciones sanitarias. En sociedad con el Arq. José Luis del Río." }
     ];
 
     const tbody = document.getElementById("projects-tbody");
@@ -247,16 +965,23 @@
         (activeCat === "all" || p.cat === activeCat) &&
         (!q || `${p.name} ${p.label} ${p.client} ${p.scope} ${p.area}`.toLowerCase().includes(q))
       );
+
       countEl.textContent = `${filtered.length} de ${projects.length} obras`;
+
       tbody.innerHTML = filtered.map((p, idx) => `
         <tr class="proj-row" data-id="${idx}" aria-expanded="false">
-          <td><div class="proj-name"><span class="proj-toggle">+</span><span>${p.name}</span></div></td>
+          <td>
+            <div class="proj-name">
+              <span class="proj-toggle" aria-hidden="true">+</span>
+              <span>${p.name}</span>
+            </div>
+          </td>
           <td><span class="proj-cat">${p.label}</span></td>
           <td class="proj-area">${p.area}</td>
           <td class="proj-client">${p.client}</td>
         </tr>
         <tr class="proj-detail" id="detail-${idx}">
-          <td colspan="4"><strong>Encomienda:</strong> ${p.scope}</td>
+          <td colspan="4"><strong>Encomienda:</strong>${p.scope}</td>
         </tr>
       `).join("");
 
@@ -299,19 +1024,27 @@
       formStatus.textContent = "";
 
       const payload = Object.fromEntries(new FormData(contactForm).entries());
+
       try {
         const res = await fetch("https://formsubmit.co/ajax/contacto@instalacionesamr.com.ar", {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error("Respuesta no válida");
-        formStatus.className = "form-feedback ok";
-        formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente.";
-        contactForm.reset();
-      } catch {
+
+        if (res.ok) {
+          formStatus.className = "form-feedback ok";
+          formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente. Te responderemos a la brevedad.";
+          contactForm.reset();
+        } else {
+          throw new Error("Respuesta no válida");
+        }
+      } catch (err) {
         formStatus.className = "form-feedback err";
-        formStatus.textContent = "No se pudo enviar automáticamente. Escribinos a contacto@instalacionesamr.com.ar.";
+        formStatus.textContent = "No se pudo enviar automáticamente en este momento. Por favor escribinos a contacto@instalacionesamr.com.ar.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Enviar consulta";
