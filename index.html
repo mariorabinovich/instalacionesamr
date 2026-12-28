@@ -605,7 +605,7 @@
       <div class="container">
         <div class="hero-top">
           <div>
-            <style="color: #f8fafc;">Mario Rabinovich · Buenos Aires</div>
+            <div class="eyebrow">Mario Rabinovich · Buenos Aires</div>
             <h1>Ingeniería de instalaciones pensada desde el proyecto.</h1>
           </div>
           <div>
@@ -777,8 +777,6 @@
             </div>
           </article>
         </div>
-          </article>
-        </div>
 
         <div class="toolbar">
           <div class="filters" id="project-filters">
@@ -901,50 +899,7 @@
     carousel.addEventListener("mouseenter", stopTimer);
     carousel.addEventListener("mouseleave", startTimer);
     startTimer();
-
-    const contactForm = document.getElementById("contact-form");
-    const formStatus = document.getElementById("form-status");
-    const submitBtn = document.getElementById("submit-btn");
-
-    contactForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (location.protocol === "file:") {
-        formStatus.className = "form-feedback err";
-        formStatus.textContent = "En modo local (file://) el navegador bloquea el envío. Probalo en el dominio publicado.";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando...";
-      formStatus.className = "form-feedback";
-      formStatus.textContent = "";
-
-      const payload = Object.fromEntries(new FormData(contactForm).entries());
-
-      try {
-        const res = await fetch("https://formulario.mariorabinovich.workers.dev", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Respuesta no válida");
-        }
-
-        formStatus.className = "form-feedback ok";
-        formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente. Te responderemos desde contacto@instalacionesamr.com.ar.";
-        contactForm.reset();
-      } catch (err) {
-        formStatus.className = "form-feedback err";
-        formStatus.textContent = "No se pudo enviar automáticamente. Escribinos a contacto@instalacionesamr.com.ar.";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar consulta";
-      }
-    });
-       
+     
     const projects = [
       { cat: "infra", label: "Infraestructura", name: "Complejo Penitenciario El Chalicán (Jujuy)", area: "13.000 m² (650 int.)", client: "GNBA", scope: "Realización de proyecto licitatorio para edificios del complejo penitenciario e infraestructuras. Instalaciones sanitarias (cloacal, pluvial, suministro de agua fría y caliente), gas y servicio contra incendios. En sociedad con el Arq. José Luis del Río." },
       { cat: "infra", label: "Infraestructura", name: "Paseo del Bajo", area: "60.000 m²", client: "CUBEN S.A.", scope: "Elaboración de documentación licitatoria para proyecto eléctrico. Sistemas de iluminación de parques, monumentos y espacios públicos, y sistemas de riego." },
