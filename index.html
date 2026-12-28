@@ -749,7 +749,7 @@
             <div class="body">
               <div class="meta">C.A.B.A. · 21.070 m²</div>
               <h3>Edificio MDHYHGC</h3>
-              <p>Documentación licitatoria para proyecto eléctrico de baja y muy baja tensión.</p>
+              <p>Problema: licitar 21.070 m² de BT/MBT sin vacíos técnicos. Decisión: pliego ejecutivo unificado. Impacto: cotizaciones comparables y menos adicionales en obra.</p>
             </div>
           </article>
           <article class="feat-card">
@@ -757,7 +757,7 @@
             <div class="body">
               <div class="meta">Asunción, Paraguay · 15.500 m²</div>
               <h3>Torres de Altea</h3>
-              <p>Proyecto y documentación ejecutiva eléctrica de baja y muy baja tensión.</p>
+              <p>Problema: resolver distribución eléctrica de alta escala en altura. Decisión: proyecto ejecutivo integral de BT/MBT. Impacto: compras previsibles y montaje ordenado.</p>
             </div>
           </article>
           <article class="feat-card">
@@ -765,7 +765,7 @@
             <div class="body">
               <div class="meta">C.A.B.A. · 1.110 m²</div>
               <h3>Edificio Solier</h3>
-              <p>Proyecto ejecutivo de instalación sanitaria y eléctrica de baja y muy baja tensión.</p>
+              <p>Problema: coordinar sanitarias y electricidad en planta acotada. Decisión: ingeniería ejecutiva conjunta de IS y BT/MBT. Impacto: menos interferencias y reprocesos.</p>
             </div>
           </article>
           <article class="feat-card">
@@ -773,8 +773,10 @@
             <div class="body">
               <div class="meta">Pinamar, PBA · 1.350 m²</div>
               <h3>Casa CE</h3>
-              <p>Sanitarias, gas, BT/MBT y termomecánicas (piso radiante, bomba de calor y VRV).</p>
+              <p>Problema: integrar 5 especialidades y climatización (piso radiante, bomba de calor, VRV). Decisión: coordinación temprana de salas y pases. Impacto: confort sin tocar terminaciones.</p>
             </div>
+          </article>
+        </div>
           </article>
         </div>
 
@@ -821,7 +823,7 @@
             <h2>Conversemos sobre tu proyecto</h2>
             <p>
               Diseño, proyecto, cálculo, asesoramiento y documentación de instalaciones.
-              Escribinos a <strong>contacto@instalacionesamr.com.ar</strong>, estamos para ayudarte.
+              Escribinos a <a href="mailto:contacto@instalacionesamr.com.ar"><strong>contacto@instalacionesamr.com.ar</strong></a>, estamos para ayudarte.
             </p>
             <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.88rem;">
               <a href="https://www.instagram.com/instalacionesamr/" target="_blank" rel="noopener">Instagram</a>
@@ -854,7 +856,7 @@
   <footer>
     <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
       <span>AMR Instalaciones · Buenos Aires, Argentina</span>
-      <span>contacto@instalacionesamr.com.ar</span>
+      <a href="mailto:contacto@instalacionesamr.com.ar">contacto@instalacionesamr.com.ar</a>
     </div>
   </footer>
 
@@ -900,6 +902,50 @@
     carousel.addEventListener("mouseleave", startTimer);
     startTimer();
 
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (location.protocol === "file:") {
+        formStatus.className = "form-feedback err";
+        formStatus.textContent = "En modo local (file://) el navegador bloquea el envío. Probalo en el dominio publicado.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+      formStatus.className = "form-feedback";
+      formStatus.textContent = "";
+
+      const payload = Object.fromEntries(new FormData(contactForm).entries());
+
+      try {
+        const res = await fetch("https://formulario.mariorabinovich.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Respuesta no válida");
+        }
+
+        formStatus.className = "form-feedback ok";
+        formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente. Te responderemos desde contacto@instalacionesamr.com.ar.";
+        contactForm.reset();
+      } catch (err) {
+        formStatus.className = "form-feedback err";
+        formStatus.textContent = "No se pudo enviar automáticamente. Escribinos a contacto@instalacionesamr.com.ar.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar consulta";
+      }
+    });
+  </script>
+          
     const projects = [
       { cat: "infra", label: "Infraestructura", name: "Complejo Penitenciario El Chalicán (Jujuy)", area: "13.000 m² (650 int.)", client: "GNBA", scope: "Realización de proyecto licitatorio para edificios del complejo penitenciario e infraestructuras. Instalaciones sanitarias (cloacal, pluvial, suministro de agua fría y caliente), gas y servicio contra incendios. En sociedad con el Arq. José Luis del Río." },
       { cat: "infra", label: "Infraestructura", name: "Paseo del Bajo", area: "60.000 m²", client: "CUBEN S.A.", scope: "Elaboración de documentación licitatoria para proyecto eléctrico. Sistemas de iluminación de parques, monumentos y espacios públicos, y sistemas de riego." },
