@@ -10,6 +10,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Protección básica contra copia y arrastre */
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Permitir escribir y seleccionar dentro del formulario y buscador */
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
     :root {
       --bg: #f6f7f9;
       --surface: #ffffff;
@@ -629,7 +650,7 @@
               <div class="slide-meta">
                 <div>
                   <strong>Bombeo y presurización</strong>
-                  <span>Sistemas hidráulicos y colectores de obra</span>
+                  <span>Batería de electrobombas centrífugas multietapa verticales con colectores bridados, válvulas mariposa, tanques hidroneumáticos y tablero de comando.</span>
                 </div>
                 <span>01 / 03</span>
               </div>
@@ -639,7 +660,7 @@
               <div class="slide-meta">
                 <div>
                   <strong>Captación solar térmica</strong>
-                  <span>Aporte sustentable para agua caliente sanitaria</span>
+                  <span>atería de colectores solares de tubos de vacío orientados para precalentamiento y aporte sustentable a sistemas centrales de agua caliente sanitaria (ACS)</span>
                 </div>
                 <span>02 / 03</span>
               </div>
@@ -649,7 +670,7 @@
               <div class="slide-meta">
                 <div>
                   <strong>Equipamiento sanitario</strong>
-                  <span>Coordinación de artefactos y terminaciones</span>
+                  <span>Batería de lavatorios en mesada continua con grifería electrónica de accionamiento por sensor infrarrojo y dosificadores de jabón integrados para uso de alto tránsito.</span>
                 </div>
                 <span>03 / 03</span>
               </div>
@@ -1054,6 +1075,33 @@
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Enviar consulta";
+      }
+    });
+    // Bloquear clic derecho
+    document.addEventListener("contextmenu", (e) => {
+      if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+        e.preventDefault();
+      }
+    });
+
+    // Bloquear arrastre de imágenes
+    document.addEventListener("dragstart", (e) => {
+      if (e.target.tagName === "IMG") {
+        e.preventDefault();
+      }
+    });
+
+    // Bloquear atajos comunes (Ctrl+C, Ctrl+S, Ctrl+U, Ctrl+P, F12)
+    document.addEventListener("keydown", (e) => {
+      const tag = e.target.tagName;
+      if (["INPUT", "TEXTAREA"].includes(tag)) return;
+
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        ((e.ctrlKey || e.metaKey) && ["c", "s", "u", "p"].includes(key))
+      ) {
+        e.preventDefault();
       }
     });
   </script>
