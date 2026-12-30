@@ -1,14 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMR Instalaciones — Ingeniería de Instalaciones</title>
-  <meta name="description" content="Diseño, proyecto, cálculo, asesoramiento y documentación de instalaciones sanitarias, eléctricas, gas, incendios y acondicionamiento térmico." />
+  <title>AMR Instalaciones — Ingeniería de Instalaciones Edilicias</title>
+  <meta name="description" content="Diseño, proyecto, cálculo, asesoramiento y documentación de instalaciones sanitarias, eléctricas, gas, incendios y acondicionamiento térmico en CABA y GBA." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.instalacionesamr.com.ar/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="AMR Instalaciones" />
+  <meta property="og:title" content="AMR Instalaciones — Ingeniería de Instalaciones Edilicias" />
+  <meta property="og:description" content="Sanitarias, electricidad (BT/MBT), gas, incendios y HVAC. Cálculo, planos y pliegos ejecutivos." />
+  <meta property="og:url" content="https://www.instalacionesamr.com.ar/" />
+  <meta property="og:image" content="https://www.instalacionesamr.com.ar/images/slider/slide1_bg.jpg" />
+
   <link rel="shortcut icon" href="images/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EngineeringBusiness",
+        "@id": "https://www.instalacionesamr.com.ar/#organization",
+        "name": "AMR Instalaciones",
+        "url": "https://www.instalacionesamr.com.ar/",
+        "email": "contacto@instalacionesamr.com.ar",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Buenos Aires",
+          "addressRegion": "CABA",
+          "addressCountry": "AR"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Ciudad Autónoma de Buenos Aires" },
+          { "@type": "AdministrativeArea", "name": "Provincia de Buenos Aires" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/instalacionesamr/",
+          "https://www.facebook.com/instalacionesamr/",
+          "https://ar.linkedin.com/company/instalacionesamr/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Ingeniería de instalaciones edilicias",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalaciones sanitarias" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalaciones eléctricas" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalaciones de gas" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Protección contra incendios" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Acondicionamiento térmico HVAC" } }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.instalacionesamr.com.ar/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿En qué etapa conviene sumar el estudio de instalaciones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde anteproyecto para coordinar plenos, factibilidades, salas de máquinas y pases antes de cerrar estructura."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué entregables incluye un proyecto ejecutivo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Memorias de cálculo, esquemas, planos en escala, cómputos, pliegos técnicos y asistencia en obra."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* Protección básica contra copia y arrastre */
     body {
@@ -18,7 +93,6 @@
       user-select: none;
     }
 
-    /* Permitir escribir y seleccionar dentro del formulario y buscador */
     input, textarea, select {
       -webkit-user-select: text;
       -moz-user-select: text;
@@ -29,8 +103,8 @@
     img {
       -webkit-user-drag: none;
       user-drag: none;
-      pointer-events: none;
     }
+
     :root {
       --bg: #f6f7f9;
       --surface: #ffffff;
@@ -44,7 +118,7 @@
       --mono: "IBM Plex Mono", ui-monospace, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -58,6 +132,14 @@
 
     a { color: inherit; }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -761,7 +843,7 @@
             <div class="eyebrow">Trayectoria</div>
             <h2>Proyectos realizados</h2>
           </div>
-          <p> <style="visibility: hidden;">Selección por tipología.</p>
+          <p class="visually-hidden">Selección por tipología.</p>
         </div>
 
         <div class="featured-strip">
@@ -829,7 +911,7 @@
         </div>
 
         <p class="disclaimer-note">
-          * Esta lista es parcial y se encuentra en constante actualización —entre otras obras, asesorías y encomiendas realizadas—.
+          Esta lista es parcial y se encuentra en constante actualización —entre otras obras, asesorías y encomiendas realizadas—.
         </p>
       </div>
     </section>
