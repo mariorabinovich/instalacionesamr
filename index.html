@@ -1322,6 +1322,9 @@
     searchEl.addEventListener("input", renderProjects);
     renderProjects();
 
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
     const fileInput = document.getElementById("project-files");
     const fileSummary = document.getElementById("file-summary");
     const MAX_FILES = 5;
@@ -1356,7 +1359,7 @@
 
     fileInput?.addEventListener("change", validateFiles);
 
-    contactForm.addEventListener("submit", async (e) => {
+    contactForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (location.protocol === "file:") {
         formStatus.className = "form-feedback err";
@@ -1430,7 +1433,7 @@
 
   <a
     class="wa-float"
-    href="https://wa.me/+5491163374245?text=Hola%20AMR%20Instalaciones%2C%20quisiera%20consultar%20por%20un%20proyecto%20de%20instalaciones."
+    href="https://wa.me/5491163374245?text=Hola%20AMR%20Instalaciones%2C%20quisiera%20consultar%20por%20un%20proyecto%20de%20instalaciones."
     target="_blank"
     rel="noopener"
     aria-label="Consultar por WhatsApp"
