@@ -777,6 +777,36 @@
       .hero-top, .contact-card { grid-template-columns: 1fr; }
       .search-input { width: 100%; }
     }
+
+    .file-box {
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      display: grid;
+      gap: 6px;
+    }
+
+    .file-box label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .file-box input[type="file"] {
+      padding: 6px 0;
+      border: 0;
+      background: transparent;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .file-help {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -1116,6 +1146,17 @@
             </select>
             <input type="text" name="scale" placeholder="Superficie aprox. y localidad (ej. 3.500 m² · C.A.B.A.)" maxlength="120" />
             <textarea name="message" rows="3" placeholder="Contanos brevemente alcance, plazos o interferencias..." maxlength="2000" required></textarea>
+            <div class="file-box">
+              <label for="project-files">Adjuntar planos o documentación (opcional)</label>
+              <input
+                id="project-files"
+                name="attachments"
+                type="file"
+                multiple
+                accept=".pdf,.dwg,.dxf,.zip,.rar,.7z,.png,.jpg,.jpeg,.webp"
+              />
+              <span class="file-help" id="file-summary">PDF, DWG, DXF, imágenes o ZIP · Máx. 15 MB por archivo (hasta 5).</span>
+            </div>
             <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
             <button type="submit" class="btn" id="submit-btn">Enviar consulta</button>
             <span id="form-status" class="form-feedback" aria-live="polite"></span>
@@ -1281,9 +1322,39 @@
     searchEl.addEventListener("input", renderProjects);
     renderProjects();
 
-    const contactForm = document.getElementById("contact-form");
-    const formStatus = document.getElementById("form-status");
-    const submitBtn = document.getElementById("submit-btn");
+    const fileInput = document.getElementById("project-files");
+    const fileSummary = document.getElementById("file-summary");
+    const MAX_FILES = 5;
+    const MAX_FILE_BYTES = 15 * 1024 * 1024;
+
+    function validateFiles() {
+      const files = [...(fileInput?.files || [])];
+      if (!files.length) {
+        fileSummary.textContent = "PDF, DWG, DXF, imágenes o ZIP · Máx. 15 MB por archivo (hasta 5).";
+        fileSummary.style.color = "";
+        return { ok: true, files: [] };
+      }
+
+      if (files.length > MAX_FILES) {
+        fileSummary.textContent = `Máximo ${MAX_FILES} archivos por consulta.`;
+        fileSummary.style.color = "#a32626";
+        return { ok: false, files };
+      }
+
+      const oversized = files.find((f) => f.size > MAX_FILE_BYTES);
+      if (oversized) {
+        fileSummary.textContent = `"${oversized.name}" supera los 15 MB.`;
+        fileSummary.style.color = "#a32626";
+        return { ok: false, files };
+      }
+
+      const totalMB = (files.reduce((acc, f) => acc + f.size, 0) / (1024 * 1024)).toFixed(1);
+      fileSummary.textContent = `${files.length} archivo(s) seleccionado(s) (${totalMB} MB).`;
+      fileSummary.style.color = "var(--accent)";
+      return { ok: true, files };
+    }
+
+    fileInput?.addEventListener("change", validateFiles);
 
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1293,18 +1364,24 @@
         return;
       }
 
+      const fileCheck = validateFiles();
+      if (!fileCheck.ok) {
+        formStatus.className = "form-feedback err";
+        formStatus.textContent = "Revisá los archivos adjuntos o quitá los que excedan el límite para enviar.";
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Enviando...";
       formStatus.className = "form-feedback";
       formStatus.textContent = "";
 
-      const payload = Object.fromEntries(new FormData(contactForm).entries());
+      const formData = new FormData(contactForm);
 
       try {
         const res = await fetch("https://formulario.mariorabinovich.workers.dev", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: formData
         });
 
         const data = await res.json().catch(() => ({}));
@@ -1315,6 +1392,7 @@
         formStatus.className = "form-feedback ok";
         formStatus.textContent = "¡Gracias! Tu consulta fue enviada correctamente. Te responderemos a la brevedad.";
         contactForm.reset();
+        validateFiles();
       } catch (err) {
         formStatus.className = "form-feedback err";
         formStatus.textContent = "No se pudo enviar automáticamente. Escribinos a contacto@instalacionesamr.com.ar.";
