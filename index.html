@@ -67,7 +67,7 @@
             "name": "¿En qué etapa conviene sumar el estudio de instalaciones?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Desde anteproyecto para coordinar plenos, factibilidades, salas de máquinas y pases antes de cerrar estructura."
+              "text": "Desde anteproyecto para reservar plenos, ventilaciones, acometidas y salas de máquinas antes de cerrar estructura."
             }
           },
           {
@@ -75,7 +75,23 @@
             "name": "¿Qué entregables incluye un proyecto ejecutivo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Memorias de cálculo, esquemas, planos en escala, cómputos, pliegos técnicos y asistencia en obra."
+              "text": "Memorias de cálculo, esquemas, planos en escala, cómputos, especificaciones técnicas y soporte durante la obra."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Trabajan de forma integral o por especialidad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ambos esquemas: proyecto integral coordinado en las cinco disciplinas o encomiendas puntuales (IS, IE, IG, ICI o HVAC)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué información inicial necesitan para cotizar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tipología, superficie cubierta aproximada, localidad, etapa del proyecto y arquitectura base (CAD o PDF preliminar)."
             }
           }
         ]
@@ -140,6 +156,7 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
+
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -367,89 +384,94 @@
     }
 
     /* Secciones */
-    .method-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+    section.block {
+      padding: 84px 0;
+      border-top: 1px solid var(--line);
     }
 
-    .method-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
+    section[id],
+    footer[id] {
+      scroll-margin-top: 88px;
     }
 
-    .method-step {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .method-card h3 {
-      font-family: var(--display);
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .method-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .audit-banner {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 22px 24px;
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    /* Disciplinas y Metodología */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
     }
 
-    .audit-banner h3 {
-      font-family: var(--display);
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-    }
-
-    .audit-banner p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 62ch;
-    }
-
-    .filters-sub {
+    .disc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .filters-label {
+    .disc-tag {
       font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-right: 4px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .disc-card h3 { font-family: var(--display); font-size: 1.15rem; }
+    .disc-card p { font-size: 0.9rem; color: var(--muted); }
+    .disc-card ul {
+      list-style: none;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .disc-card li::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    /* FAQ */
+    #faq.block {
+      padding: 96px 0;
     }
 
     .faq-list {
       display: grid;
-      gap: 10px;
+      gap: 14px;
     }
 
     details.faq-item {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 16px 20px;
+      padding: 18px 22px;
     }
 
     details.faq-item summary {
@@ -909,39 +931,35 @@
           <p>Coordinación temprana para reducir interferencias, adicionales y retrabajos en obra.</p>
         </div>
 
-        <div class="method-grid">
-          <article class="method-card">
-            <span class="method-step">01 / ANTEPROYECTO</span>
+        <div class="disciplines-grid">
+          <article class="disc-card">
+            <span class="disc-tag">01</span>
             <h3>Factibilidad y reservas</h3>
-            <p>Definición de plenos, ventilaciones, acometidas y salas técnicas antes de cerrar estructura.</p>
+            <p>Plenos, ventilaciones, acometidas y salas técnicas antes de cerrar estructura.</p>
           </article>
-          <article class="method-card">
-            <span class="method-step">02 / INGENIERÍA</span>
+          <article class="disc-card">
+            <span class="disc-tag">02</span>
             <h3>Cálculo y trazados</h3>
             <p>Dimensionamiento normativo y compatibilización geométrica entre especialidades.</p>
           </article>
-          <article class="method-card">
-            <span class="method-step">03 / DOCUMENTACIÓN</span>
+          <article class="disc-card">
+            <span class="disc-tag">03</span>
             <h3>Planos y pliegos</h3>
-            <p>Planos ejecutivos, memorias, cómputos y bases comparables para licitación.</p>
+            <p>Documentación ejecutiva, memorias, cómputos y bases comparables para licitación.</p>
           </article>
-          <article class="method-card">
-            <span class="method-step">04 / OBRA</span>
+          <article class="disc-card">
+            <span class="disc-tag">04</span>
             <h3>Asistencia técnica</h3>
-            <p>Evacuación de consultas, control de variantes y verificación en ejecución.</p>
+            <p>Resolución de consultas, control de variantes y seguimiento durante la ejecución.</p>
           </article>
         </div>
 
-        <div class="audit-banner">
-          <div>
-            <h3>Auditoría técnica y revisión de interferencias</h3>
-            <p>Revisión de proyectos de terceros, pliegos o planos de taller antes de licitar o iniciar montajes.</p>
-          </div>
-          <a class="btn" href="#contacto">Solicitar auditoría</a>
+        <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+          <a class="btn" href="#contacto">Consultar por un proyecto</a>
         </div>
       </div>
     </section>
-    
+
     <section class="block" id="proyectos">
       <div class="container">
         <div class="section-head">
@@ -1002,16 +1020,6 @@
           </div>
         </div>
 
-        <div class="filters-sub" id="discipline-filters">
-          <span class="filters-label">DISCIPLINA:</span>
-          <button type="button" class="chip active" data-disc="all">Todas</button>
-          <button type="button" class="chip" data-disc="IS">IS</button>
-          <button type="button" class="chip" data-disc="IE">IE</button>
-          <button type="button" class="chip" data-disc="IG">IG</button>
-          <button type="button" class="chip" data-disc="ICI">ICI</button>
-          <button type="button" class="chip" data-disc="HVAC">HVAC</button>
-        </div>
-        
         <div class="table-wrap">
           <table class="projects-table">
             <thead>
@@ -1039,25 +1047,30 @@
             <div class="eyebrow">Consultas frecuentes</div>
             <h2>Preguntas técnicas</h2>
           </div>
+          <p>Alcance habitual, tiempos de coordinación y criterios de entrega.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
             <summary>¿En qué etapa conviene sumar el estudio de instalaciones?</summary>
-            <p>Desde anteproyecto para coordinar plenos, factibilidades, salas de máquinas y pases antes de cerrar estructura.</p>
+            <p>Desde anteproyecto para reservar plenos, ventilaciones, acometidas y salas de máquinas antes de cerrar estructura.</p>
           </details>
           <details class="faq-item">
             <summary>¿Qué entregables incluye un proyecto ejecutivo?</summary>
-            <p>Memorias de cálculo, esquemas, planos en escala, cómputos, pliegos técnicos y asistencia en obra.</p>
+            <p>Memorias de cálculo, esquemas, planos en escala, cómputos, especificaciones técnicas y soporte durante la obra.</p>
           </details>
           <details class="faq-item">
-            <summary>¿Realizan auditorías sobre proyectos ya elaborados?</summary>
-            <p>Sí. Auditamos interferencias, dimensionamientos y pliegos de licitación para evitar adicionales en obra.</p>
+            <summary>¿Trabajan de forma integral o por especialidad?</summary>
+            <p>Ambos esquemas: proyecto integral coordinado en las cinco disciplinas o encomiendas puntuales (IS, IE, IG, ICI o HVAC).</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué información inicial necesitan para cotizar?</summary>
+            <p>Tipología, superficie cubierta aproximada, localidad, etapa del proyecto y arquitectura base (CAD o PDF preliminar).</p>
           </details>
         </div>
       </div>
     </section>
-    
+
     <section class="block" id="contacto">
       <div class="container">
         <div class="contact-card">
@@ -1151,14 +1164,14 @@
     carousel.addEventListener("mouseenter", stopTimer);
     carousel.addEventListener("mouseleave", startTimer);
     startTimer();
-     
+
     const projects = [
       { cat: "infra", label: "Infraestructura", name: "Complejo Penitenciario El Chalicán (Jujuy)", area: "13.000 m² (650 int.)", client: "GNBA", scope: "Realización de proyecto licitatorio para edificios del complejo penitenciario e infraestructuras. Instalaciones sanitarias (cloacal, pluvial, suministro de agua fría y caliente), gas y servicio contra incendios. En sociedad con el Arq. José Luis del Río." },
       { cat: "infra", label: "Infraestructura", name: "Paseo del Bajo", area: "60.000 m²", client: "CUBEN S.A.", scope: "Elaboración de documentación licitatoria para proyecto eléctrico. Sistemas de iluminación de parques, monumentos y espacios públicos, y sistemas de riego." },
       { cat: "infra", label: "Infraestructura", name: "Reactor Carem 25. Complejo Nuclear Atucha", area: "2.400 m²", client: "Ingecons S.A.", scope: "Diseño, dimensionamiento y documentación de instalación pluvial para almacenes de suministro. En sociedad con el Arq. José Luis del Río." },
       { cat: "residencial", label: "Residencial", name: "Torres de Altea (Denis Roa y Santa Teresa, Asunción, Paraguay)", area: "15.500 m²", client: "Orlando Bracco Arquitectos", scope: "Proyecto y documentación ejecutiva correspondiente al proyecto eléctrico de baja y muy baja tensión." },
       { cat: "residencial", label: "Residencial", name: "Viviendas Punta Cuevas (Puerto Madryn, Chubut)", area: "4.110 m²", client: "Metro Development", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja tensión, muy baja tensión y sistema PAT-SPCR." },
-      { cat: "residencial", label: "Residencial", name: "Edificio Soler 5761 (C.A.B.A.)", area: "3.451 m²", client: "Ing. Layún", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja y muy baja tensión, sistema PAT-SPCR." },
+      { cat: "residencial", label: "Residencial", name: "Edificio Soler 5761 (C.A.B.A.)", area: "3.451 m²", client: "Ing. Layún", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja tensión, muy baja tensión, sistema PAT-SPCR." },
       { cat: "residencial", label: "Residencial", name: "Edificio Vienor", area: "1.110 m²", client: "Boscus R.E.", scope: "Proyecto ejecutivo para instalación sanitaria e instalaciones eléctricas de baja y muy baja tensión." },
       { cat: "residencial", label: "Residencial", name: "Edificio Av. Fernández de la Cruz 6195 (C.A.B.A.)", area: "1.059 m²", client: "Grupo Sur S.A.", scope: "Documentación ejecutiva para proyecto eléctrico de baja y muy baja tensión. Documentación municipal, factibilidades, pedido de suministro y tramitación final de servicio eléctrico." },
       { cat: "residencial", label: "Residencial", name: "Barrio Parque Donado-Holmberg. Soluciones Habitacionales 5", area: "8.100 m²", client: "Ingecons S.A.", scope: "Asesoría y ajuste de documentación para instalaciones sanitarias y contra incendio. En sociedad con el Arq. José Luis del Río." },
@@ -1186,7 +1199,7 @@
       { cat: "residencial", label: "Residencial", name: "Casa en Puertos / B° Muelles 82 (Escobar, Pcia. de Buenos Aires)", area: "124 m²", client: "Idero S.R.L.", scope: "Proyecto ejecutivo de instalaciones sanitarias y eléctricas (baja y muy baja tensión)." },
       { cat: "salud", label: "Salud", name: "Ampliación de la Fundación Centro de Diagnóstico Nuclear (Av. Nazca 3449, C.A.B.A.)", area: "980 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo de las instalaciones eléctricas de baja tensión." },
       { cat: "salud", label: "Salud", name: "Ciclotrón (P. Tecnológico Migueletes, Buenos Aires)", area: "2.450 m²", client: "B.O.B.", scope: "Proyecto ejecutivo para sistema PAT-SPCR e instalaciones de baja y muy baja tensión." },
-      { cat: "salud", label: "Salud", name: "Centro de Diagnóstico Humboldt (Humboldt 1990, C.A.B.A.)", area: "380 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja y muy baja tensión." },
+      { cat: "salud", label: "Salud", name: "Centro de Diagnóstico Humboldt (Humboldt 1990, C.A.B.A.)", area: "380 m²", client: "Kaplack S.R.L.", scope: "Proyecto ejecutivo para instalaciones eléctricas de baja tensión." },
       { cat: "salud", label: "Salud", name: "Medicus - Comedor Paraguay 2349 (C.A.B.A.)", area: "1.407 m²", client: "CEG S.A.", scope: "Proyecto y documentación ejecutiva de las instalaciones sanitarias." },
       { cat: "salud", label: "Salud", name: "Laboratorio / Emsa S.A. - Federación Bioquímica de la Prov. de Bs. As. (C.A.B.A.)", area: "3.500 m²", client: "MB Arquitectura", scope: "Proyecto ejecutivo de instalaciones sanitarias (cloacal, pluvial, suministro de agua fría y caliente, recuperación de agua) y contra incendios." },
       { cat: "salud", label: "Salud", name: "Laboratorios Poen / Oficinas administrativas (C.A.B.A.)", area: "2.400 m²", client: "Melgar Arquitectos", scope: "Asesoría en materia de instalaciones sanitarias, gas y contra incendios." },
@@ -1301,21 +1314,19 @@
         submitBtn.textContent = "Enviar consulta";
       }
     });
-    // Bloquear clic derecho
+
     document.addEventListener("contextmenu", (e) => {
       if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
         e.preventDefault();
       }
     });
 
-    // Bloquear arrastre de imágenes
     document.addEventListener("dragstart", (e) => {
       if (e.target.tagName === "IMG") {
         e.preventDefault();
       }
     });
 
-    // Bloquear atajos comunes (Ctrl+C, Ctrl+S, Ctrl+U, Ctrl+P, F12)
     document.addEventListener("keydown", (e) => {
       const tag = e.target.tagName;
       if (["INPUT", "TEXTAREA"].includes(tag)) return;
@@ -1329,6 +1340,7 @@
       }
     });
   </script>
+
   <a
     class="wa-float"
     href="https://wa.me/54911XXXXXXXX?text=Hola%20AMR%20Instalaciones%2C%20quisiera%20consultar%20por%20un%20proyecto%20de%20instalaciones."
@@ -1338,40 +1350,5 @@
   >
     WhatsApp
   </a>
-
-  <script>
-    (function () {
-      const discBar = document.getElementById('discipline-filters');
-      const tbody = document.getElementById('projects-tbody');
-      if (!discBar || !tbody) return;
-
-      let activeDisc = 'all';
-
-      function applyDisciplineFilter() {
-        const rows = tbody.querySelectorAll('tr.proj-row');
-        rows.forEach((row) => {
-          const discs = (row.dataset.disc || '').toUpperCase();
-          const show = activeDisc === 'all' || discs.includes(activeDisc);
-          row.style.display = show ? '' : 'none';
-          const detail = row.nextElementSibling;
-          if (detail && detail.classList.contains('proj-detail') && !show) {
-            detail.classList.remove('open');
-          }
-        });
-      }
-
-      discBar.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-disc]');
-        if (!btn) return;
-        activeDisc = btn.dataset.disc;
-        discBar.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === btn));
-        applyDisciplineFilter();
-      });
-
-      const observer = new MutationObserver(applyDisciplineFilter);
-      observer.observe(tbody, { childList: true });
-    })();
-  </script>
-</body>
 </body>
 </html>
