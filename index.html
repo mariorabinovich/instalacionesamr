@@ -367,61 +367,122 @@
     }
 
     /* Secciones */
-    section.block {
-      padding: 76px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .section-head h2 {
-      font-family: var(--display);
-      font-size: clamp(1.85rem, 3.2vw, 2.6rem);
-      letter-spacing: -0.025em;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 54ch;
-    }
-
-    /* Disciplinas */
-    .disciplines-grid {
+    .method-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
 
-    .disc-card {
+    .method-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
+    }
+
+    .method-step {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .method-card h3 {
+      font-family: var(--display);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .method-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .audit-banner {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px 24px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .audit-banner h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .audit-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 62ch;
+    }
+
+    .filters-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .filters-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .faq-list {
+      display: grid;
       gap: 10px;
     }
 
-    .disc-tag {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      align-self: flex-start;
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
     }
 
-    .disc-card h3 { font-family: var(--display); font-size: 1.15rem; }
-    .disc-card p { font-size: 0.9rem; color: var(--muted); }
-    .disc-card ul { list-style: none; font-size: 0.86rem; display: grid; gap: 5px; padding-top: 8px; border-top: 1px solid var(--line); }
+    details.faq-item summary {
+      font-family: var(--display);
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(15, 20, 25, 0.18);
+    }
+
+    .wa-float:hover {
+      background: var(--ink);
+    }
 
     /* Proyectos realizados — Lista ordenada y filtrada */
     .featured-strip {
@@ -696,7 +757,9 @@
       </a>
       <ul class="nav-links">
         <li><a href="#disciplinas">Disciplinas</a></li>
-        <li><a href="#proyectos">Proyectos realizados</a></li>
+        <li><a href="#metodologia">Metodología</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
       <a class="btn" href="#contacto">Consultar</a>
@@ -708,7 +771,7 @@
       <div class="container">
         <div class="hero-top">
           <div>
-            <div class="eyebrow" style="visibility: hidden;">Mario Rabinovich · Buenos Aires</div>
+            <div class="eyebrow">Buenos Aires · Argentina</div>
             <h1>Ingeniería de instalaciones pensada desde el proyecto.</h1>
           </div>
           <div>
@@ -738,7 +801,7 @@
               </div>
             </div>
             <div class="slide">
-              <img src="images/slider/slide2_bg.jpg" alt="Colectores solares térmicos" />
+              <img src="images/slider/slide2_bg.jpg" alt="Colectores solares térmicos" loading="lazy" />
               <div class="slide-meta">
                 <div>
                   <strong>Captación solar térmica</strong>
@@ -748,7 +811,7 @@
               </div>
             </div>
             <div class="slide">
-              <img src="images/slider/slide3_bg.jpg" alt="Equipamiento sanitario" />
+              <img src="images/slider/slide3_bg.jpg" alt="Equipamiento sanitario" loading="lazy" />
               <div class="slide-meta">
                 <div>
                   <strong>Equipamiento sanitario</strong>
@@ -836,6 +899,49 @@
       </div>
     </section>
 
+    <section class="block" id="metodologia">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Proceso</div>
+            <h2>Metodología de trabajo</h2>
+          </div>
+          <p>Coordinación temprana para reducir interferencias, adicionales y retrabajos en obra.</p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-step">01 / ANTEPROYECTO</span>
+            <h3>Factibilidad y reservas</h3>
+            <p>Definición de plenos, ventilaciones, acometidas y salas técnicas antes de cerrar estructura.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-step">02 / INGENIERÍA</span>
+            <h3>Cálculo y trazados</h3>
+            <p>Dimensionamiento normativo y compatibilización geométrica entre especialidades.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-step">03 / DOCUMENTACIÓN</span>
+            <h3>Planos y pliegos</h3>
+            <p>Planos ejecutivos, memorias, cómputos y bases comparables para licitación.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-step">04 / OBRA</span>
+            <h3>Asistencia técnica</h3>
+            <p>Evacuación de consultas, control de variantes y verificación en ejecución.</p>
+          </article>
+        </div>
+
+        <div class="audit-banner">
+          <div>
+            <h3>Auditoría técnica y revisión de interferencias</h3>
+            <p>Revisión de proyectos de terceros, pliegos o planos de taller antes de licitar o iniciar montajes.</p>
+          </div>
+          <a class="btn" href="#contacto">Solicitar auditoría</a>
+        </div>
+      </div>
+    </section>
+    
     <section class="block" id="proyectos">
       <div class="container">
         <div class="section-head">
@@ -896,6 +1002,16 @@
           </div>
         </div>
 
+        <div class="filters-sub" id="discipline-filters">
+          <span class="filters-label">DISCIPLINA:</span>
+          <button type="button" class="chip active" data-disc="all">Todas</button>
+          <button type="button" class="chip" data-disc="IS">IS</button>
+          <button type="button" class="chip" data-disc="IE">IE</button>
+          <button type="button" class="chip" data-disc="IG">IG</button>
+          <button type="button" class="chip" data-disc="ICI">ICI</button>
+          <button type="button" class="chip" data-disc="HVAC">HVAC</button>
+        </div>
+        
         <div class="table-wrap">
           <table class="projects-table">
             <thead>
@@ -916,6 +1032,32 @@
       </div>
     </section>
 
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Consultas frecuentes</div>
+            <h2>Preguntas técnicas</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿En qué etapa conviene sumar el estudio de instalaciones?</summary>
+            <p>Desde anteproyecto para coordinar plenos, factibilidades, salas de máquinas y pases antes de cerrar estructura.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué entregables incluye un proyecto ejecutivo?</summary>
+            <p>Memorias de cálculo, esquemas, planos en escala, cómputos, pliegos técnicos y asistencia en obra.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Realizan auditorías sobre proyectos ya elaborados?</summary>
+            <p>Sí. Auditamos interferencias, dimensionamientos y pliegos de licitación para evitar adicionales en obra.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    
     <section class="block" id="contacto">
       <div class="container">
         <div class="contact-card">
@@ -1187,5 +1329,49 @@
       }
     });
   </script>
+  <a
+    class="wa-float"
+    href="https://wa.me/54911XXXXXXXX?text=Hola%20AMR%20Instalaciones%2C%20quisiera%20consultar%20por%20un%20proyecto%20de%20instalaciones."
+    target="_blank"
+    rel="noopener"
+    aria-label="Consultar por WhatsApp"
+  >
+    WhatsApp
+  </a>
+
+  <script>
+    (function () {
+      const discBar = document.getElementById('discipline-filters');
+      const tbody = document.getElementById('projects-tbody');
+      if (!discBar || !tbody) return;
+
+      let activeDisc = 'all';
+
+      function applyDisciplineFilter() {
+        const rows = tbody.querySelectorAll('tr.proj-row');
+        rows.forEach((row) => {
+          const discs = (row.dataset.disc || '').toUpperCase();
+          const show = activeDisc === 'all' || discs.includes(activeDisc);
+          row.style.display = show ? '' : 'none';
+          const detail = row.nextElementSibling;
+          if (detail && detail.classList.contains('proj-detail') && !show) {
+            detail.classList.remove('open');
+          }
+        });
+      }
+
+      discBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-disc]');
+        if (!btn) return;
+        activeDisc = btn.dataset.disc;
+        discBar.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === btn));
+        applyDisciplineFilter();
+      });
+
+      const observer = new MutationObserver(applyDisciplineFilter);
+      observer.observe(tbody, { childList: true });
+    })();
+  </script>
+</body>
 </body>
 </html>
